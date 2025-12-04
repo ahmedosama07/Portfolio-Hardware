@@ -13,3 +13,4 @@ gui/
 *.s#*
 */components
 */managed_components
+*.lock
