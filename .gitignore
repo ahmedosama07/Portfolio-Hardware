@@ -1,2 +1,15 @@
 *.pyc
-*\build\*
+*/build
+*/node_modules
+/firmware*
+*.b#*
+*.rar
+*.zip
+*.kicad_mod
+*.pdf
+*/Gerber
+*/gerbers
+gui/
+*.s#*
+*/components
+*/managed_components
