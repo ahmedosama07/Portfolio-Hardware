@@ -8,9 +8,9 @@
 *.pdf
 */Gerber
 */gerbers
-gui/
 *.s#*
 */components
 */managed_components
 *.lock
 *.old
+*.env
