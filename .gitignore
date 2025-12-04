@@ -1,7 +1,6 @@
 *.pyc
 */build
 */node_modules
-/firmware*
 *.b#*
 *.rar
 *.zip
@@ -14,3 +13,4 @@ gui/
 */components
 */managed_components
 *.lock
+*.old
