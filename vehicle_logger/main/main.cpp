@@ -4,7 +4,6 @@
 #include <math.h>
 #include <inttypes.h>
 
-// ESP-IDF includes first
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/queue.h"
@@ -18,11 +17,10 @@
 #include "esp_sleep.h"
 #include "nvs_flash.h"
 
-// Include http_client AFTER Arduino to avoid conflicts
 // Arduino components for SD card
 #include "Arduino.h"
 
-// Workaround for INADDR_NONE conflict between lwip and Arduino
+// Workaround for INADDR_NONE conflict
 #ifdef INADDR_NONE
 #undef INADDR_NONE
 #endif
@@ -32,7 +30,6 @@
 #include "SPI.h"
 #include "TinyGPS++.h"
 
-// Now include http_client after Arduino headers
 #include "esp_http_client.h"
 
 #include "esp_log.h"
@@ -76,14 +73,13 @@ static const char *TAG = "CAN_GPS_LOGGER";
 #define HSPI_SS 15
 
 // WiFi credentials
-#define WIFI_SSID "DBAS"
-#define WIFI_PASSWORD "5alifaDR"
-// #define SERVER_URL "http://dbaspi.local:5000/upload"
-#define SERVER_URL "http://ahmed-Lenovo-Legion-5-15IMH05H.local:5000/upload"
+#define WIFI_SSID "SSID"
+#define WIFI_PASSWORD "PASSWORD"
+#define SERVER_URL "http://SERVER_IP:5000/upload"
 // GPS home location
-#define HOME_LAT 31.234337
-#define HOME_LNG 29.969751
-#define HOME_RADIUS 50.0
+#define HOME_LAT YOUR_HOME_LATITUDE
+#define HOME_LNG YOUR_HOME_LONGITUDE
+#define HOME_RADIUS 50.0 // in meters
 
 // Timing intervals
 #define GPS_LOG_INTERVAL_MS 1000
@@ -103,7 +99,7 @@ static const uint16_t obd2_requests[] = {0x0D, 0x04, 0x10, 0x0C, 0x11};
 static TinyGPSPlus gps;
 static SPIClass *hspi = NULL;
 static String dataFileName = "/carData.txt";
-static String vin = "12345";
+static String vin = "TESTVIN123456789";
 static bool isHome = true;
 static bool returnedHome = false;
 static bool uploadSuccess = true;
@@ -122,7 +118,6 @@ typedef struct {
 } can_data_t;
 
 // Function prototypes
-// Don't declare app_main - Arduino core provides it
 static void init_gpio(void);
 static void init_uart_gps(void);
 static void init_twai(void);
